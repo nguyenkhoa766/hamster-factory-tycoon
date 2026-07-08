@@ -1,0 +1,1328 @@
+/* ==========================================
+   CSS TRỌNG TÂM: CUTE & PREMIUM DESIGN SYSTEM
+   ========================================== */
+
+/* Biến màu sắc & Thiết lập căn bản */
+:root {
+  --font-main: 'Fredoka', sans-serif;
+  
+  /* Bảng màu pastel hoạt hình */
+  --bg-game: linear-gradient(135deg, #f3e5f5 0%, #ede7f6 100%);
+  --color-border: #4a3423; /* Đường viền nâu gỗ đậm kiểu cartoon */
+  
+  /* Màu sắc của các tầng */
+  --color-floor1-bg: #fff0f4; /* Hồng phấn ngọt ngào */
+  --color-floor1-accent: #ffb6c1;
+  --color-floor2-bg: #f3faf2; /* Xanh mint nhẹ */
+  --color-floor2-accent: #a2e88a;
+  --color-floor3-bg: #fffcf0; /* Vàng mật ong ấm */
+  --color-floor3-accent: #ffd54f;
+  
+  /* Màu UI chung */
+  --color-text: #5d4037;
+  --color-gold: #ffb300;
+  --color-gold-light: #fff8e1;
+  --color-gem: #e65100;
+  --color-card-bg: rgba(255, 255, 255, 0.75);
+  --color-btn-upgrade: #ff8a80;
+  --color-btn-upgrade-hover: #ff5252;
+  --color-btn-upgrade-active: #e53935;
+}
+
+/* Reset mặc định */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: var(--font-main);
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+body {
+  background: var(--bg-game);
+  color: var(--color-text);
+  overflow-x: hidden;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 10px;
+  position: relative;
+}
+
+/* Khung bọc Game chính */
+.game-container {
+  width: 100%;
+  max-width: 1000px;
+  background: rgba(255, 255, 255, 0.45);
+  border: 5px solid var(--color-border);
+  border-radius: 36px;
+  box-shadow: 0 16px 0px rgba(74, 52, 35, 0.15), 0 20px 40px rgba(0,0,0,0.1);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  position: relative;
+  z-index: 10;
+}
+
+/* Banner Tiêu Đề Game */
+.game-logo-banner {
+  background: linear-gradient(90deg, #7c4dff, #ff4081, #7c4dff);
+  background-size: 200% auto;
+  border-bottom: 5px solid var(--color-border);
+  padding: 12px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 15px;
+  animation: logoShimmer 6s linear infinite;
+}
+
+@keyframes logoShimmer {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+.logo-text {
+  color: white;
+  font-size: 24px;
+  font-weight: 700;
+  text-shadow: 
+    -2px -2px 0 var(--color-border),  
+     2px -2px 0 var(--color-border),
+    -2px  2px 0 var(--color-border),
+     2px  2px 0 var(--color-border),
+     0px 4px 0px rgba(74, 52, 35, 0.4);
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  animation: logoBounce 2s ease-in-out infinite;
+}
+
+@keyframes logoBounce {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-4px); }
+}
+
+.logo-emoji {
+  font-size: 26px;
+  filter: drop-shadow(0px 3px 0px rgba(74, 52, 35, 0.4));
+  animation: emojiWiggle 1.5s ease-in-out infinite alternate;
+}
+
+@keyframes emojiWiggle {
+  0% { transform: rotate(-10deg); }
+  100% { transform: rotate(10deg); }
+}
+
+/* ==========================================
+   TOP BAR & HEADER
+   ========================================== */
+.top-bar {
+  display: grid;
+  grid-template-columns: 280px 1fr auto;
+  gap: 15px;
+  padding: 15px 20px;
+  background: #ede1fa;
+  border-bottom: 5px solid var(--color-border);
+  align-items: center;
+}
+
+@media (max-width: 850px) {
+  .top-bar {
+    grid-template-columns: 1fr;
+    gap: 10px;
+    padding: 10px;
+  }
+}
+
+/* Cột tiền vàng & Hạt vàng */
+.currency-panel {
+  display: flex;
+  gap: 10px;
+}
+
+.currency-item {
+  flex: 1;
+  background: white;
+  border: 3px solid var(--color-border);
+  border-radius: 18px;
+  padding: 8px 12px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  box-shadow: 3px 3px 0px var(--color-border);
+  position: relative;
+  overflow: hidden;
+}
+
+.currency-item.gold { background: #fffdf0; }
+.currency-item.gem { background: #fff8eb; }
+
+.currency-icon {
+  font-size: 26px;
+  filter: drop-shadow(1.5px 1.5px 0px var(--color-border));
+  animation: floatIcon 3s ease-in-out infinite alternate;
+}
+
+@keyframes floatIcon {
+  0% { transform: translateY(0); }
+  100% { transform: translateY(-4px) scale(1.05); }
+}
+
+.currency-info {
+  display: flex;
+  flex-direction: column;
+}
+
+.currency-value {
+  font-size: 18px;
+  font-weight: 700;
+  color: #3e2723;
+  line-height: 1.1;
+}
+
+.currency-label {
+  font-size: 11px;
+  font-weight: 600;
+  color: #8d6e63;
+}
+
+/* Panel Nhiệm Vụ */
+.quest-panel {
+  background: white;
+  border: 3px solid var(--color-border);
+  border-radius: 18px;
+  padding: 8px 15px;
+  box-shadow: 3px 3px 0px var(--color-border);
+  display: flex;
+  flex-direction: column;
+}
+
+.quest-title {
+  font-size: 12px;
+  font-weight: 700;
+  color: #7b1fa2;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin-bottom: 4px;
+}
+
+.quests-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+  gap: 8px;
+}
+
+.quest-item {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--color-text);
+  background: #f3e5f5;
+  border-radius: 10px;
+  padding: 6px 8px;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  overflow: hidden;
+  border: 1px solid transparent;
+  transition: all 0.2s ease;
+}
+
+.quest-progress-bg {
+  width: 100%;
+  height: 8px;
+  background: rgba(0, 0, 0, 0.08);
+  border-radius: 4px;
+  margin-top: 3px;
+  overflow: hidden;
+}
+
+.quest-progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #ff79c6, #bd93f9);
+  width: 0%;
+  transition: width 0.3s ease;
+  border-radius: 4px;
+}
+
+.quest-item.completed {
+  background: #e8f5e9;
+  border: 2px solid #66bb6a;
+  animation: completedPulse 1.5s infinite alternate;
+}
+
+@keyframes completedPulse {
+  0% { transform: scale(1); box-shadow: 0 0 0 rgba(76, 175, 80, 0); }
+  100% { transform: scale(1.02); box-shadow: 0 0 8px rgba(76, 175, 80, 0.3); }
+}
+
+.quest-item.completed .quest-progress-fill {
+  background: #4caf50;
+}
+
+/* Tiện ích điều khiển */
+.controls-panel {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+.btn-control {
+  border: 3px solid var(--color-border);
+  border-radius: 14px;
+  padding: 8px 10px;
+  background: white;
+  cursor: pointer;
+  box-shadow: 3px 3px 0px var(--color-border);
+  font-weight: 700;
+  font-size: 16px;
+  transition: all 0.15s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.btn-control:hover {
+  transform: translateY(-2px);
+  box-shadow: 3px 5px 0px var(--color-border);
+}
+
+.btn-control:active {
+  transform: translateY(2px) translateX(2px);
+  box-shadow: 0px 0px 0px var(--color-border);
+}
+
+/* Nút Tăng Tốc (Boost) */
+.boost-btn {
+  background: linear-gradient(135deg, #ffd54f 0%, #ffb300 100%);
+  color: #3e2723;
+  padding: 6px 12px;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 6px;
+  position: relative;
+  overflow: hidden;
+}
+
+.boost-btn::before {
+  content: '';
+  position: absolute;
+  top: -50%;
+  left: -60%;
+  width: 50%;
+  height: 200%;
+  background: rgba(255, 255, 255, 0.45);
+  transform: rotate(30deg);
+  animation: shine 2.5s infinite;
+  pointer-events: none;
+}
+
+@keyframes shine {
+  0% { left: -60%; }
+  35% { left: 160%; }
+  100% { left: 160%; }
+}
+
+.boost-icon {
+  font-size: 18px;
+  animation: rotateGear 1.5s linear infinite;
+  transform-origin: center;
+}
+
+.boost-text {
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.boost-timer {
+  font-size: 9px;
+  background: rgba(62, 39, 35, 0.12);
+  padding: 2px 6px;
+  border-radius: 6px;
+  font-weight: 600;
+}
+
+.boost-btn.active {
+  background: linear-gradient(135deg, #ff8a80 0%, #ff1744 100%);
+  color: white;
+}
+
+.boost-btn.active .boost-icon {
+  animation: shakeLightning 0.2s infinite alternate;
+}
+
+@keyframes shakeLightning {
+  0% { transform: skewX(-5deg) scale(1.1); }
+  100% { transform: skewX(5deg) scale(1.1); }
+}
+
+/* ==========================================
+   MAIN GAMEPLAY AREA (FACTORY SCREEN)
+   ========================================== */
+.factory-screen {
+  display: flex;
+  flex-direction: column;
+  background: #f5f0fa;
+}
+
+/* Thiết kế mỗi tầng (Floor) */
+.factory-floor {
+  display: grid;
+  grid-template-columns: 280px 1fr;
+  border-bottom: 5px solid var(--color-border);
+  position: relative;
+  min-height: 220px;
+}
+
+.factory-floor:last-child {
+  border-bottom: none;
+}
+
+@media (max-width: 850px) {
+  .factory-floor {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ==========================================
+   LEFT PANEL: UPGRADES & MANAGERS
+   ========================================== */
+.floor-panel {
+  background: rgba(255, 255, 255, 0.45);
+  border-right: 5px solid var(--color-border);
+  padding: 15px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 12px;
+  backdrop-filter: blur(10px);
+}
+
+@media (max-width: 850px) {
+  .floor-panel {
+    border-right: none;
+    border-bottom: 5px solid var(--color-border);
+  }
+}
+
+.floor-1 .floor-panel { background: rgba(255, 182, 193, 0.15); }
+.floor-2 .floor-panel { background: rgba(162, 232, 138, 0.1); }
+.floor-3 .floor-panel { background: rgba(255, 213, 79, 0.12); }
+
+.floor-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.floor-title {
+  font-size: 16px;
+  font-weight: 700;
+  color: #3e2723;
+}
+
+.floor-level {
+  background: var(--color-border);
+  color: white;
+  font-size: 11px;
+  font-weight: 600;
+  padding: 3px 8px;
+  border-radius: 8px;
+}
+
+.floor-stats {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  background: white;
+  border: 2px solid var(--color-border);
+  border-radius: 12px;
+  padding: 6px 10px;
+  font-size: 12px;
+  box-shadow: 2px 2px 0px rgba(0, 0, 0, 0.05);
+}
+
+.stat-row {
+  display: flex;
+  justify-content: space-between;
+}
+
+.stat-row span:first-child {
+  color: #8d6e63;
+}
+
+.stat-row span:last-child {
+  font-weight: 700;
+  color: #3e2723;
+}
+
+/* Nút nâng cấp */
+.upgrade-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.btn-upgrade {
+  border: 3px solid var(--color-border);
+  border-radius: 16px;
+  background: var(--color-btn-upgrade);
+  color: white;
+  padding: 10px;
+  cursor: pointer;
+  box-shadow: 0px 4px 0px var(--color-border);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  font-weight: 700;
+  transition: all 0.1s ease;
+  position: relative;
+  text-shadow: 1px 1px 0px var(--color-border);
+}
+
+.btn-upgrade:hover:not(.disabled) {
+  background: var(--color-btn-upgrade-hover);
+  transform: translateY(-2px);
+  box-shadow: 0px 6px 0px var(--color-border);
+}
+
+.btn-upgrade:active:not(.disabled) {
+  transform: translateY(3px);
+  box-shadow: 0px 1px 0px var(--color-border);
+}
+
+.btn-upgrade.disabled {
+  background: #bcaaa4;
+  cursor: not-allowed;
+  box-shadow: 0px 2px 0px var(--color-border);
+  transform: translateY(2px);
+  text-shadow: none;
+}
+
+.upgrade-cost-text {
+  font-size: 13px;
+  letter-spacing: 0.3px;
+}
+
+.upgrade-cost-val {
+  font-size: 15px;
+  margin-top: 2px;
+}
+
+.multiplier-select {
+  display: flex;
+  background: rgba(0,0,0,0.06);
+  border-radius: 8px;
+  padding: 2px;
+  gap: 2px;
+}
+
+.btn-mult {
+  flex: 1;
+  border: none;
+  background: none;
+  font-size: 10px;
+  font-weight: 700;
+  color: #8d6e63;
+  padding: 4px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.btn-mult.active {
+  background: white;
+  color: var(--color-border);
+  box-shadow: 0px 1px 3px rgba(0,0,0,0.1);
+}
+
+/* Thẻ quản lý */
+.manager-card {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: white;
+  border: 3px solid var(--color-border);
+  border-radius: 16px;
+  padding: 6px 10px;
+  box-shadow: 2px 2px 0px var(--color-border);
+}
+
+.manager-card.locked {
+  background: #efebe9;
+  border-color: #8d6e63;
+  opacity: 0.85;
+}
+
+.manager-avatar-container {
+  width: 48px;
+  height: 48px;
+  position: relative;
+  flex-shrink: 0;
+}
+
+.manager-avatar {
+  width: 100%;
+  height: 100%;
+  border-radius: 12px;
+}
+
+.manager-badge {
+  position: absolute;
+  bottom: -4px;
+  right: -4px;
+  background: #a3e635;
+  color: #3e2723;
+  font-size: 8px;
+  font-weight: 700;
+  padding: 1px 4px;
+  border-radius: 4px;
+  border: 1px solid var(--color-border);
+  text-transform: uppercase;
+}
+
+.manager-badge.locked {
+  background: #cfd8dc;
+  color: #546e7a;
+}
+
+.manager-info {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  flex-grow: 1;
+}
+
+.manager-name {
+  font-size: 12px;
+  font-weight: 700;
+  color: #3e2723;
+}
+
+.btn-hire {
+  border: 2px solid var(--color-border);
+  border-radius: 8px;
+  background: #bd93f9;
+  color: white;
+  font-size: 10px;
+  font-weight: 700;
+  padding: 3px 6px;
+  cursor: pointer;
+  box-shadow: 0px 2px 0px var(--color-border);
+  transition: all 0.1s;
+}
+
+.btn-hire:hover:not(.disabled) {
+  background: #a074e2;
+  transform: translateY(-1px);
+  box-shadow: 0px 3px 0px var(--color-border);
+}
+
+.btn-hire:active:not(.disabled) {
+  transform: translateY(1px);
+  box-shadow: 0px 1px 0px var(--color-border);
+}
+
+.btn-hire.disabled {
+  background: #cfd8dc;
+  cursor: not-allowed;
+  box-shadow: 0px 1px 0px #8d6e63;
+  border-color: #8d6e63;
+}
+
+/* ==========================================
+   RIGHT PANEL: WORKSPACE, BELTS, DECORATIONS
+   ========================================== */
+.floor-workspace {
+  background-size: 24px 24px;
+  background-image: 
+    radial-gradient(circle, rgba(0,0,0,0.02) 1px, transparent 1px);
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  padding: 10px 40px;
+}
+
+.floor-1 .floor-workspace { background-color: var(--color-floor1-bg); }
+.floor-2 .floor-workspace { background-color: var(--color-floor2-bg); }
+.floor-3 .floor-workspace { background-color: var(--color-floor3-bg); }
+
+/* Bánh răng xoay trang trí trên tường (Deco Gears) */
+.deco-gear {
+  position: absolute;
+  font-size: 28px;
+  color: rgba(74, 52, 35, 0.12); /* Trộn nhẹ vào nền */
+  z-index: 1;
+  pointer-events: none;
+  animation: rotateGearDecoration 8s linear infinite;
+  transform-origin: center;
+}
+
+.gear-1 { top: 15px; left: 15%; animation-duration: 10s; }
+.gear-2 { top: 35px; right: 25%; animation-duration: 6s; animation-direction: reverse; }
+.gear-3 { top: 20px; left: 40%; animation-duration: 12s; }
+.gear-4 { top: 15px; left: 20%; animation-duration: 7s; }
+.gear-5 { top: 40px; right: 30%; animation-duration: 9s; animation-direction: reverse; }
+
+@keyframes rotateGearDecoration {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+/* Biển hiệu tên phòng (Floor Signboard) */
+.floor-sign {
+  position: absolute;
+  top: 12px;
+  left: 20px;
+  background: #fcf6e8;
+  border: 3px solid var(--color-border);
+  color: #5d4037;
+  font-size: 11px;
+  font-weight: 700;
+  padding: 3px 8px;
+  border-radius: 8px;
+  box-shadow: 2px 2px 0px var(--color-border);
+  z-index: 4;
+  letter-spacing: 0.5px;
+}
+
+/* Biển hiệu neon cho tiệm bánh */
+.floor-sign.neon {
+  background: #212121;
+  border-color: #ffd54f;
+  color: #ffd54f;
+  box-shadow: 0px 0px 8px #ffb300, 2px 2px 0px var(--color-border);
+  animation: neonFlicker 3s infinite alternate;
+}
+
+@keyframes neonFlicker {
+  0%, 100% { opacity: 1; text-shadow: 0 0 4px #ffb300; }
+  50% { opacity: 0.95; text-shadow: 0 0 2px #ffb300; }
+  92% { opacity: 1; }
+  93% { opacity: 0.9; }
+  94% { opacity: 1; }
+}
+
+/* Đồ vật trang trí góc (Props) */
+.deco-prop {
+  position: absolute;
+  bottom: 12px;
+  z-index: 3;
+  pointer-events: none;
+  filter: drop-shadow(2px 2px 0px rgba(74,52,35,0.15));
+}
+
+/* Tầng 1: Bao hạt hướng dương */
+.bags-prop {
+  left: 20px;
+  width: 45px;
+  height: 38px;
+  background: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 50 40'><path d='M10,12 C10,5 25,5 25,12 L28,38 L8,38 Z' fill='%23d7ccc8' stroke='%234a3423' stroke-width='3'/><path d='M22,18 C22,10 38,10 38,18 L40,38 L20,38 Z' fill='%23bcaaa4' stroke='%234a3423' stroke-width='3'/><circle cx='20' cy='28' r='4' fill='%23ffd54f'/><circle cx='30' cy='28' r='3' fill='%23ffd54f'/></svg>") no-repeat;
+}
+
+/* Tầng 2: Đồ làm bánh (Bột mì, thớt, trứng) */
+.baking-prop {
+  left: 20px;
+  width: 48px;
+  height: 32px;
+  background: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 50 35'><rect x='2' y='18' width='30' height='12' rx='3' fill='%23e0a96d' stroke='%234a3423' stroke-width='3'/><rect x='34' y='8' width='14' height='22' rx='2' fill='%23eceff1' stroke='%234a3423' stroke-width='3'/><circle cx='12' cy='23' r='3' fill='%23ffffff'/><circle cx='22' cy='23' r='3' fill='%23ffffff'/></svg>") no-repeat;
+}
+
+/* Tầng 3: Đống hộp và ruy băng */
+.boxes-prop {
+  left: 20px;
+  width: 48px;
+  height: 38px;
+  background: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 50 40'><rect x='4' y='18' width='22' height='18' fill='%23ba68c8' stroke='%234a3423' stroke-width='2.5'/><rect x='20' y='12' width='24' height='24' fill='%23ab47bc' stroke='%234a3423' stroke-width='2.5'/><path d='M10,18 L15,10 L20,18 Z' fill='%23ff4081' stroke='%234a3423' stroke-width='2'/></svg>") no-repeat;
+}
+
+/* Khói lò nướng bay lên (Tầng 2) */
+.oven-steam-generator {
+  position: absolute;
+  bottom: 80px;
+  left: 110px; /* Vị trí lò nướng ở tiệm bánh */
+  width: 50px;
+  height: 60px;
+  z-index: 4;
+  pointer-events: none;
+}
+
+.oven-steam {
+  position: absolute;
+  bottom: 0;
+  width: 8px;
+  height: 20px;
+  background: rgba(255, 255, 255, 0.45);
+  border-radius: 50%;
+  filter: blur(2px);
+  opacity: 0;
+}
+
+.steam-1 { left: 10px; animation: riseSteam 1.8s infinite ease-out; }
+.steam-2 { left: 24px; animation: riseSteam 2.2s infinite ease-out 0.4s; }
+.steam-3 { left: 38px; animation: riseSteam 1.5s infinite ease-out 0.8s; }
+
+@keyframes riseSteam {
+  0% { transform: translateY(0) scaleX(0.7) scaleY(0.7); opacity: 0; }
+  15% { opacity: 0.6; }
+  50% { transform: translateY(-25px) scaleX(1.3) scaleY(1.3); opacity: 0.4; }
+  100% { transform: translateY(-50px) scaleX(1.8) scaleY(0.7); opacity: 0; }
+}
+
+/* ==========================================
+   BĂNG CHUYỀN THIẾT KẾ CHI TIẾT
+   ========================================== */
+.conveyor-belt-legs {
+  position: absolute;
+  bottom: 12px;
+  left: 30px;
+  right: 50px;
+  height: 24px;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.floor-2 .conveyor-belt-legs {
+  left: 50px;
+  right: 30px;
+}
+
+.leg {
+  position: absolute;
+  bottom: 0;
+  width: 8px;
+  height: 18px;
+  background: #5d4037;
+  border: 2px solid var(--color-border);
+  border-radius: 2px;
+}
+
+.leg-1 { left: 15%; }
+.leg-2 { left: 50%; transform: translateX(-50%); }
+.leg-3 { right: 15%; }
+
+/* Băng chuyền capsule chính */
+.conveyor-belt {
+  position: absolute;
+  bottom: 26px;
+  left: 30px;
+  right: 50px;
+  height: 24px;
+  background: #795548;
+  border: 3px solid var(--color-border);
+  border-radius: 12px;
+  box-shadow: 0px 6px 0px rgba(0,0,0,0.12);
+  display: flex;
+  align-items: center;
+  z-index: 2;
+  overflow: hidden;
+}
+
+/* Vạch sọc cảnh báo nguy hiểm ở 2 đầu băng chuyền (Warning stripes) */
+.conveyor-warning {
+  position: absolute;
+  top: 0;
+  width: 15px;
+  height: 100%;
+  background: repeating-linear-gradient(
+    -45deg,
+    #ffd54f,
+    #ffd54f 4px,
+    #212121 4px,
+    #212121 8px
+  );
+  z-index: 3;
+  border-right: 1px solid var(--color-border);
+}
+
+.warning-left { left: 0; border-radius: 8px 0 0 8px; }
+.warning-right { right: 0; border-radius: 0 8px 8px 0; border-right: none; border-left: 1px solid var(--color-border); }
+
+/* Mặt băng chuyền tự chuyển động */
+.conveyor-surface {
+  position: absolute;
+  top: 1px;
+  left: 12px;
+  right: 12px;
+  bottom: 1px;
+  background-image: linear-gradient(
+    90deg, 
+    #5d4037 0%, #5d4037 60%, 
+    #8d6e63 60%, #8d6e63 100%
+  );
+  background-size: 20px 100%;
+  animation: moveBeltRight 1s linear infinite;
+  border-radius: 8px;
+}
+
+/* Cho tầng 2: băng chuyền quay ngược */
+.floor-2 .conveyor-surface {
+  animation: moveBeltLeft 1s linear infinite;
+}
+
+/* Cho tầng 2: Căn chỉnh vị trí belt từ phải qua trái */
+.floor-2 .conveyor-belt {
+  left: 50px;
+  right: 30px;
+}
+
+@keyframes moveBeltRight {
+  0% { background-position-x: 0px; }
+  100% { background-position-x: 20px; }
+}
+
+@keyframes moveBeltLeft {
+  0% { background-position-x: 20px; }
+  100% { background-position-x: 0px; }
+}
+
+/* Bánh lăn (Rollers) của băng chuyền */
+.conveyor-roller {
+  width: 14px;
+  height: 14px;
+  background: #a1887f;
+  border-radius: 50%;
+  border: 2px solid var(--color-border);
+  position: absolute;
+  top: 2px;
+  animation: rotateGear 1.2s linear infinite;
+  z-index: 4;
+}
+
+.conveyor-roller.left { left: 16px; }
+.conveyor-roller.right { right: 16px; }
+
+@keyframes rotateGear {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+/* Container vật phẩm trượt trên băng */
+.items-container {
+  position: absolute;
+  top: -24px; 
+  left: 0;
+  width: 100%;
+  height: 32px;
+  pointer-events: none;
+}
+
+/* Từng Sản Phẩm (Items) trên băng */
+.factory-item {
+  position: absolute;
+  width: 32px;
+  height: 32px;
+  pointer-events: none;
+  filter: drop-shadow(2px 2px 0px rgba(0,0,0,0.15));
+  z-index: 3;
+}
+
+/* Hiệu ứng trượt trên băng của sản phẩm */
+.factory-item.sliding-r {
+  animation: slideRight 2.5s linear forwards;
+}
+
+.factory-item.sliding-l {
+  animation: slideLeft 2.5s linear forwards;
+}
+
+@keyframes slideRight {
+  0% { left: 0%; opacity: 0; transform: scale(0.4) rotate(0deg); }
+  10% { opacity: 1; transform: scale(1) rotate(0deg); }
+  90% { opacity: 1; }
+  100% { left: 95%; opacity: 0; transform: scale(0.6) rotate(360deg); }
+}
+
+@keyframes slideLeft {
+  0% { left: 95%; opacity: 0; transform: scale(0.4) rotate(0deg); }
+  10% { opacity: 1; transform: scale(1) rotate(0deg); }
+  90% { opacity: 1; }
+  100% { left: 0%; opacity: 0; transform: scale(0.6) rotate(-360deg); }
+}
+
+/* Ống chuyển hàng xuống tầng (Chute) */
+.chute {
+  position: absolute;
+  width: 30px;
+  height: 70px;
+  z-index: 5;
+}
+
+.chute-down-right {
+  right: 15px;
+  bottom: 0px;
+}
+
+.chute-down-left {
+  left: 15px;
+  bottom: 0px;
+}
+
+.chute-pipe {
+  width: 20px;
+  height: 45px;
+  background: rgba(189, 147, 249, 0.4);
+  border: 3px solid var(--color-border);
+  border-radius: 4px;
+  margin: 0 auto;
+  position: relative;
+  overflow: hidden;
+}
+
+.chute-pipe::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 2px;
+  width: 4px;
+  height: 100%;
+  background: rgba(255,255,255,0.4);
+}
+
+.chute-funnel {
+  width: 32px;
+  height: 15px;
+  background: #9575cd;
+  border: 3px solid var(--color-border);
+  border-radius: 6px 6px 2px 2px;
+  position: absolute;
+  bottom: 0;
+  left: -1px;
+}
+
+/* ==========================================
+   TRẠM LÀM VIỆC & HAMSTERS (SVG)
+   ========================================== */
+.workstations {
+  display: flex;
+  gap: 20px;
+  position: absolute;
+  bottom: 40px;
+  left: 70px;
+  z-index: 3;
+}
+
+.floor-2 .workstations {
+  left: auto;
+  right: 70px;
+}
+
+/* Thân của Trạm làm việc (Workstation) */
+.workstation {
+  position: relative;
+  width: 80px;
+  height: 90px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+}
+
+/* Bàn làm việc */
+.desk {
+  width: 64px;
+  height: 24px;
+  background: #a1887f;
+  border: 3px solid var(--color-border);
+  border-radius: 6px;
+  box-shadow: 0px 4px 0px rgba(0,0,0,0.15);
+  position: relative;
+  z-index: 2;
+}
+
+.floor-1 .desk { background: #e0a96d; }
+.floor-2 .desk { background: #d7ccc8; }
+.floor-3 .desk { background: #b0bec5; }
+
+/* Tiến trình làm việc trên đầu mỗi trạm (Work Progress) */
+.work-progress-bg {
+  position: absolute;
+  top: -50px;
+  width: 50px;
+  height: 16px;
+  background: white;
+  border: 2px solid var(--color-border);
+  border-radius: 8px;
+  box-shadow: 1px 1px 3px rgba(0,0,0,0.1);
+  overflow: hidden;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+}
+
+.work-progress-fill {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, #ff8a80, #ff1744);
+  border-radius: 6px;
+  transition: width 0.1s linear;
+}
+
+.work-progress-auto-icon {
+  position: absolute;
+  top: -65px;
+  font-size: 10px;
+  background: #4caf50;
+  color: white;
+  border-radius: 4px;
+  padding: 1px 4px;
+  font-weight: 700;
+  border: 1px solid var(--color-border);
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+
+.work-progress-auto-icon.active {
+  opacity: 1;
+}
+
+/* SVG Chú chuột Hamster */
+.hamster-svg {
+  width: 60px;
+  height: 60px;
+  position: absolute;
+  bottom: 12px;
+  cursor: pointer;
+  z-index: 1;
+  transition: transform 0.1s ease;
+  filter: drop-shadow(2px 3px 0px rgba(0,0,0,0.08));
+}
+
+/* Phụ kiện trang trí Hamster */
+.hamster-hat {
+  filter: drop-shadow(1px 2px 0px rgba(0, 0, 0, 0.15));
+}
+.hamster-glasses {
+  filter: drop-shadow(0px 1px 0px rgba(0,0,0,0.2));
+}
+
+/* Hoạt ảnh đứng thở */
+.hamster-svg.breathing {
+  animation: hamsterBreath 1.5s ease-in-out infinite;
+}
+
+@keyframes hamsterBreath {
+  0%, 100% { transform: scale(1) translateY(0); }
+  50% { transform: scaleY(1.05) scaleX(0.96) translateY(-1px); }
+}
+
+/* Hoạt ảnh đang làm việc */
+.hamster-svg.working {
+  animation: hamsterWork 0.4s ease-in-out infinite alternate;
+}
+
+@keyframes hamsterWork {
+  0% { transform: rotate(-6deg) translateY(0); }
+  100% { transform: rotate(6deg) translateY(-2px); }
+}
+
+/* Hoạt ảnh vui sướng khi nâng cấp */
+.hamster-svg.happy {
+  animation: hamsterHappy 0.6s ease-out 1;
+}
+
+@keyframes hamsterHappy {
+  0%, 100% { transform: scale(1) translateY(0); }
+  30% { transform: scale(1.15) translateY(-18px); }
+  50% { transform: scale(0.9) translateY(0); }
+  75% { transform: scale(1.05) translateY(-4px); }
+}
+
+/* ==========================================
+   CẢNG NHẬN HÀNG & XE TRUCK (FLOOR 3 DOCK)
+   ========================================== */
+.shipping-dock {
+  position: absolute;
+  bottom: 25px;
+  right: 15px;
+  width: 90px;
+  height: 80px;
+  z-index: 5;
+}
+
+.dock-gate {
+  position: absolute;
+  left: 0;
+  bottom: 8px;
+  width: 14px;
+  height: 32px;
+  background: #cfd8dc;
+  border: 3px solid var(--color-border);
+  border-radius: 4px;
+}
+
+.shipping-truck {
+  position: absolute;
+  left: 20px;
+  bottom: 8px;
+  width: 60px;
+  height: 38px;
+  z-index: 6;
+  filter: drop-shadow(2px 3px 0px rgba(0,0,0,0.12));
+}
+
+.truck-cabin {
+  position: absolute;
+  right: 0;
+  bottom: 6px;
+  width: 18px;
+  height: 24px;
+  background: #a3e635;
+  border: 3px solid var(--color-border);
+  border-radius: 0 8px 4px 0;
+}
+
+.truck-cabin::after {
+  content: '';
+  position: absolute;
+  top: 3px;
+  right: 2px;
+  width: 8px;
+  height: 7px;
+  background: #e0f7fa;
+  border: 2px solid var(--color-border);
+  border-radius: 0 4px 0 0;
+}
+
+.truck-bed {
+  position: absolute;
+  left: 0;
+  bottom: 6px;
+  width: 40px;
+  height: 20px;
+  background: #ffb74d;
+  border: 3px solid var(--color-border);
+  border-radius: 4px 0 0 4px;
+}
+
+/* Hiệu ứng nhấp nháy phát sáng thùng xe khi nhận hàng */
+.truck-box-glow {
+  position: absolute;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: #ffd54f;
+  opacity: 0;
+  transition: opacity 0.15s ease;
+  border-radius: 2px 0 0 2px;
+}
+
+.shipping-truck.loading {
+  animation: truckBounce 0.2s 2 alternate;
+}
+
+.shipping-truck.loading .truck-box-glow {
+  opacity: 0.6;
+}
+
+@keyframes truckBounce {
+  0% { transform: translateY(0); }
+  100% { transform: translateY(-4px); }
+}
+
+.truck-wheel {
+  position: absolute;
+  bottom: 0;
+  width: 12px;
+  height: 12px;
+  background: #37474f;
+  border: 2.5px solid var(--color-border);
+  border-radius: 50%;
+}
+
+.wheel-1 { left: 6px; }
+.wheel-2 { right: 18px; }
+
+/* Xe hàng chạy đi xuất hàng */
+.shipping-truck.delivering {
+  animation: truckDeliver 2s ease-in-out forwards;
+}
+
+@keyframes truckDeliver {
+  0% { transform: translateX(0); }
+  30% { transform: translateX(-5px); }
+  75% { transform: translateX(180px); opacity: 0; }
+  76% { transform: translateX(-100px); opacity: 0; }
+  100% { transform: translateX(0); opacity: 1; }
+}
+
+/* ==========================================
+   HIỆU ỨNG TIỀN VÀNG BAY & POPUP (INTERACTIONS)
+   ========================================== */
+.floating-text {
+  position: absolute;
+  color: #ff9100;
+  font-weight: 700;
+  font-size: 16px;
+  text-shadow: 
+    -2px -2px 0 #fff,  
+     2px -2px 0 #fff,
+    -2px  2px 0 #fff,
+     2px  2px 0 #fff,
+     2px 3px 0px var(--color-border);
+  pointer-events: none;
+  z-index: 100;
+  animation: textFloatUp 1.2s cubic-bezier(0.18, 0.89, 0.32, 1.28) forwards;
+}
+
+@keyframes textFloatUp {
+  0% { transform: translateY(0) scale(0.6); opacity: 0; }
+  15% { opacity: 1; transform: translateY(-15px) scale(1.1); }
+  85% { opacity: 1; }
+  100% { transform: translateY(-80px) scale(0.85); opacity: 0; }
+}
+
+/* Audio Indicator */
+.audio-pulse-indicator {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  background: #7b1fa2;
+  color: white;
+  padding: 6px 12px;
+  border-radius: 20px;
+  border: 3px solid var(--color-border);
+  font-size: 11px;
+  font-weight: 600;
+  z-index: 1000;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.3s;
+  box-shadow: 2px 2px 0 var(--color-border);
+}
+
+.audio-pulse-indicator.active {
+  opacity: 1;
+  animation: pulseScale 1s infinite alternate;
+}
+
+@keyframes pulseScale {
+  0% { transform: scale(1); }
+  100% { transform: scale(1.08); }
+}
+
+/* ==========================================
+   HIỆU ỨNG VIỀN SÁNG BOOST KHI TĂNG TỐC X2
+   ========================================== */
+.boost-vignette {
+  position: fixed;
+  top: 0; left: 0; right: 0; bottom: 0;
+  box-shadow: inset 0 0 60px rgba(255, 179, 0, 0);
+  border: 0px solid rgba(255, 179, 0, 0);
+  pointer-events: none;
+  z-index: 999;
+  transition: all 0.5s ease;
+}
+
+/* Viền sáng nhấp nháy màu vàng cam khi kích hoạt boost */
+.boost-vignette.active {
+  box-shadow: inset 0 0 80px rgba(255, 111, 0, 0.45), 0 0 15px rgba(255, 111, 0, 0.2) inset;
+  border: 8px solid rgba(255, 179, 0, 0.25);
+  animation: pulseBoostVignette 1.5s infinite alternate;
+}
+
+@keyframes pulseBoostVignette {
+  0% { box-shadow: inset 0 0 50px rgba(255, 111, 0, 0.35); border-color: rgba(255, 179, 0, 0.15); }
+  100% { box-shadow: inset 0 0 90px rgba(255, 23, 68, 0.55); border-color: rgba(255, 23, 68, 0.35); }
+}

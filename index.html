@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hamster Factory Tycoon - Nhà Máy Hamster Dễ Thương</title>
+  <!-- Google Fonts: Fredoka (Cute Rounded Font) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <!-- Viền sáng đặc biệt khi kích hoạt Boost tốc độ -->
+  <div class="boost-vignette" id="boost-vignette"></div>
+
+  <div class="game-container">
+    
+    <!-- Tiêu đề Logo Game ở trên cùng -->
+    <div class="game-logo-banner">
+      <span class="logo-emoji">🐹</span>
+      <h1 class="logo-text">HAMSTER FACTORY TYCOON</h1>
+      <span class="logo-emoji">🐹</span>
+    </div>
+
+    <!-- Top Bar: Thông tin tiền tệ và Nhiệm vụ -->
+    <header class="top-bar">
+      <!-- Cột hiển thị Tiền vàng & Hạt vàng -->
+      <div class="currency-panel">
+        <div class="currency-item gold">
+          <div class="currency-icon">🪙</div>
+          <div class="currency-info">
+            <span class="currency-value" id="gold-value">0</span>
+            <span class="currency-label">Vàng</span>
+          </div>
+        </div>
+        <div class="currency-item gem">
+          <div class="currency-icon">🌻</div>
+          <div class="currency-info">
+            <span class="currency-value" id="gem-value">10</span>
+            <span class="currency-label">Hạt Vàng</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bảng nhiệm vụ chính -->
+      <div class="quest-panel">
+        <div class="quest-title">Nhiệm Vụ Nhà Máy</div>
+        <div class="quests-container" id="quests-container">
+          <!-- Các nhiệm vụ sẽ được render động từ JS -->
+        </div>
+      </div>
+
+      <!-- Tiện ích điều khiển -->
+      <div class="controls-panel">
+        <button id="btn-boost" class="btn-control boost-btn" title="Tăng tốc độ sản xuất x2">
+          <span class="boost-icon">⚡</span>
+          <span class="boost-text">Tăng Gấp x2</span>
+          <span class="boost-timer" id="boost-timer">Sẵn sàng</span>
+        </button>
+        <button id="btn-audio" class="btn-control audio-btn" title="Bật/Tắt Âm Thanh">🔊</button>
+        <button id="btn-save" class="btn-control save-btn" title="Lưu Tiến Trình">💾</button>
+        <button id="btn-reset" class="btn-control reset-btn" title="Chơi Lại Từ Đầu">🔄</button>
+      </div>
+    </header>
+
+    <!-- Màn hình chính của nhà máy -->
+    <main class="factory-screen">
+      <!-- TẦNG 1: Chế Biến Hạt (Top Floor) -->
+      <section class="factory-floor floor-1" id="floor-1">
+        <!-- Panel Nâng cấp bên trái -->
+        <div class="floor-panel">
+          <div class="floor-header">
+            <span class="floor-title">Tầng 1: Xưởng Hạt</span>
+            <span class="floor-level" id="f1-level">Lv.1</span>
+          </div>
+          <div class="floor-stats">
+            <div class="stat-row">
+              <span>Sản lượng:</span>
+              <span id="f1-rate">+1 Vàng</span>
+            </div>
+            <div class="stat-row">
+              <span>Chu kỳ:</span>
+              <span id="f1-speed">2.0s</span>
+            </div>
+          </div>
+          <div class="upgrade-actions">
+            <button class="btn-upgrade" id="f1-upgrade">
+              <span class="upgrade-cost-text">Nâng Cấp</span>
+              <span class="upgrade-cost-val" id="f1-cost">10 🪙</span>
+            </button>
+            <div class="multiplier-select">
+              <button class="btn-mult active" data-mult="1">x1</button>
+              <button class="btn-mult" data-mult="10">x10</button>
+              <button class="btn-mult" data-mult="max">MAX</button>
+            </div>
+          </div>
+          <div class="manager-card" id="f1-manager">
+            <div class="manager-avatar-container">
+              <!-- SVG Avatar Manager 1 (Đeo kính tri thức) -->
+              <svg class="manager-avatar" viewBox="0 0 100 100">
+                <circle cx="50" cy="50" r="45" fill="#fce4ec"/>
+                <!-- Tai -->
+                <circle cx="25" cy="35" r="10" fill="#f8bbd0"/>
+                <circle cx="75" cy="35" r="10" fill="#f8bbd0"/>
+                <!-- Đầu -->
+                <ellipse cx="50" cy="55" r="30" fill="#e0a96d"/>
+                <ellipse cx="50" cy="58" r="24" fill="#fff9c4"/>
+                <!-- Mắt kính -->
+                <circle cx="40" cy="52" r="8" stroke="#3e2723" stroke-width="3" fill="none"/>
+                <circle cx="60" cy="52" r="8" stroke="#3e2723" stroke-width="3" fill="none"/>
+                <line x1="48" y1="52" x2="52" y2="52" stroke="#3e2723" stroke-width="3"/>
+                <!-- Mắt -->
+                <circle cx="40" cy="52" r="2.5" fill="#3e2723"/>
+                <circle cx="60" cy="52" r="2.5" fill="#3e2723"/>
+                <!-- Má hồng -->
+                <circle cx="30" cy="62" r="4" fill="#ff8a80" opacity="0.6"/>
+                <circle cx="70" cy="62" r="4" fill="#ff8a80" opacity="0.6"/>
+                <!-- Mũi miệng -->
+                <path d="M 48 59 Q 50 61 52 59" stroke="#3e2723" stroke-width="2" fill="none"/>
+              </svg>
+              <span class="manager-badge locked" id="f1-mgr-badge">Auto</span>
+            </div>
+            <div class="manager-info">
+              <span class="manager-name">Mimi Học Giả</span>
+              <button class="btn-hire" id="f1-hire">Thuê: 5 🌻</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Khu vực sản xuất bên phải -->
+        <div class="floor-workspace">
+          <!-- BIỂN HIỆU & CHI TIẾT TRANG TRÍ -->
+          <div class="floor-sign">🌾 XƯỞNG HẠT</div>
+          <div class="deco-prop bags-prop" title="Bao hạt hướng dương"></div>
+          
+          <!-- Bánh răng xoay trang trí -->
+          <div class="deco-gear gear-1">⚙️</div>
+          <div class="deco-gear gear-2">⚙️</div>
+
+          <!-- Băng chuyền Tầng 1 (Có chân đỡ và sọc cảnh báo) -->
+          <div class="conveyor-belt-legs">
+            <div class="leg leg-1"></div>
+            <div class="leg leg-2"></div>
+            <div class="leg leg-3"></div>
+          </div>
+          
+          <div class="conveyor-belt" id="belt-1">
+            <div class="conveyor-warning warning-left"></div>
+            <div class="conveyor-roller left"></div>
+            <div class="conveyor-surface"></div>
+            <div class="conveyor-roller right"></div>
+            <div class="conveyor-warning warning-right"></div>
+            <!-- Các vật phẩm sẽ di chuyển ở đây -->
+            <div class="items-container" id="items-1"></div>
+          </div>
+
+          <!-- Trạm làm việc của Hamster -->
+          <div class="workstations" id="workstations-1">
+            <!-- Sẽ được thêm Hamster động qua JS -->
+          </div>
+
+          <!-- Ống chuyển hàng đi xuống Tầng 2 -->
+          <div class="chute chute-down-right">
+            <div class="chute-pipe"></div>
+            <div class="chute-funnel"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TẦNG 2: Nướng Bánh (Middle Floor) -->
+      <section class="factory-floor floor-2" id="floor-2">
+        <!-- Panel Nâng cấp bên trái -->
+        <div class="floor-panel">
+          <div class="floor-header">
+            <span class="floor-title">Tầng 2: Tiệm Bánh</span>
+            <span class="floor-level" id="f2-level">Lv.0</span>
+          </div>
+          <div class="floor-stats">
+            <div class="stat-row">
+              <span>Sản lượng:</span>
+              <span id="f2-rate">+10 Vàng</span>
+            </div>
+            <div class="stat-row">
+              <span>Chu kỳ:</span>
+              <span id="f2-speed">3.0s</span>
+            </div>
+          </div>
+          <div class="upgrade-actions">
+            <button class="btn-upgrade disabled" id="f2-upgrade" disabled>
+              <span class="upgrade-cost-text">Mở Khóa</span>
+              <span class="upgrade-cost-val" id="f2-cost">100 🪙</span>
+            </button>
+            <div class="multiplier-select">
+              <button class="btn-mult active" data-mult="1">x1</button>
+              <button class="btn-mult" data-mult="10">x10</button>
+              <button class="btn-mult" data-mult="max">MAX</button>
+            </div>
+          </div>
+          <div class="manager-card locked" id="f2-manager">
+            <div class="manager-avatar-container">
+              <!-- SVG Avatar Manager 2 (Đội mũ đầu bếp) -->
+              <svg class="manager-avatar" viewBox="0 0 100 100">
+                <circle cx="50" cy="50" r="45" fill="#e8f5e9"/>
+                <!-- Mũ đầu bếp -->
+                <path d="M 35 25 C 35 15 65 15 65 25 L 60 38 L 40 38 Z" fill="#ffffff" stroke="#3e2723" stroke-width="2.5"/>
+                <rect x="42" y="32" width="16" height="6" fill="#ff8a80"/>
+                <!-- Tai -->
+                <circle cx="28" cy="45" r="9" fill="#ff8a80"/>
+                <circle cx="72" cy="45" r="9" fill="#ff8a80"/>
+                <!-- Đầu -->
+                <ellipse cx="50" cy="62" r="28" fill="#e0a96d"/>
+                <ellipse cx="50" cy="65" r="22" fill="#fff9c4"/>
+                <!-- Mắt -->
+                <circle cx="42" cy="60" r="3" fill="#3e2723"/>
+                <circle cx="58" cy="60" r="3" fill="#3e2723"/>
+                <path d="M 42 56 Q 44 54 46 56" stroke="#3e2723" stroke-width="1.5" fill="none"/>
+                <path d="M 54 56 Q 56 54 58 56" stroke="#3e2723" stroke-width="1.5" fill="none"/>
+                <!-- Má hồng -->
+                <circle cx="34" cy="67" r="3.5" fill="#ff8a80" opacity="0.6"/>
+                <circle cx="66" cy="67" r="3.5" fill="#ff8a80" opacity="0.6"/>
+                <!-- Mũi miệng -->
+                <path d="M 48 65 Q 50 67 52 65" stroke="#3e2723" stroke-width="2" fill="none"/>
+              </svg>
+              <span class="manager-badge locked" id="f2-mgr-badge">Auto</span>
+            </div>
+            <div class="manager-info">
+              <span class="manager-name">Mập Đầu Bếp</span>
+              <button class="btn-hire disabled" id="f2-hire" disabled>Thuê: 15 🌻</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Khu vực sản xuất bên phải -->
+        <div class="floor-workspace">
+          <!-- BIỂN HIỆU & CHI TIẾT TRANG TRÍ -->
+          <div class="floor-sign neon">🍞 TIỆM BÁNH</div>
+          <div class="deco-prop baking-prop" title="Khay bánh & nguyên liệu"></div>
+          
+          <!-- Bánh răng xoay trang trí -->
+          <div class="deco-gear gear-3">⚙️</div>
+
+          <!-- Lò nướng đang bốc khói lò nghi ngút -->
+          <div class="oven-steam-generator">
+            <div class="oven-steam steam-1"></div>
+            <div class="oven-steam steam-2"></div>
+            <div class="oven-steam steam-3"></div>
+          </div>
+
+          <!-- Băng chuyền Tầng 2 (Có chân đỡ và sọc cảnh báo) -->
+          <div class="conveyor-belt-legs">
+            <div class="leg leg-1" style="left: calc(50px + 20%);"></div>
+            <div class="leg leg-2" style="left: 50%;"></div>
+            <div class="leg leg-3" style="left: calc(100% - 30px - 20%);"></div>
+          </div>
+
+          <!-- Băng chuyền Tầng 2 (Chạy ngược hướng Tầng 1) -->
+          <div class="conveyor-belt" id="belt-2">
+            <div class="conveyor-warning warning-left"></div>
+            <div class="conveyor-roller left"></div>
+            <div class="conveyor-surface"></div>
+            <div class="conveyor-roller right"></div>
+            <div class="conveyor-warning warning-right"></div>
+            <!-- Các vật phẩm sẽ di chuyển ở đây -->
+            <div class="items-container" id="items-2"></div>
+          </div>
+
+          <!-- Trạm làm việc của Hamster -->
+          <div class="workstations" id="workstations-2">
+            <!-- Sẽ được thêm Hamster động qua JS -->
+          </div>
+
+          <!-- Ống chuyển hàng đi xuống Tầng 3 -->
+          <div class="chute chute-down-left">
+            <div class="chute-pipe"></div>
+            <div class="chute-funnel"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TẦNG 3: Đóng Gói & Xuất Hàng (Bottom Floor) -->
+      <section class="factory-floor floor-3" id="floor-3">
+        <!-- Panel Nâng cấp bên trái -->
+        <div class="floor-panel">
+          <div class="floor-header">
+            <span class="floor-title">Tầng 3: Đóng Gói</span>
+            <span class="floor-level" id="f3-level">Lv.0</span>
+          </div>
+          <div class="floor-stats">
+            <div class="stat-row">
+              <span>Sản lượng:</span>
+              <span id="f3-rate">+100 Vàng</span>
+            </div>
+            <div class="stat-row">
+              <span>Chu kỳ:</span>
+              <span id="f3-speed">4.0s</span>
+            </div>
+          </div>
+          <div class="upgrade-actions">
+            <button class="btn-upgrade disabled" id="f3-upgrade" disabled>
+              <span class="upgrade-cost-text">Mở Khóa</span>
+              <span class="upgrade-cost-val" id="f3-cost">1.0K 🪙</span>
+            </button>
+            <div class="multiplier-select">
+              <button class="btn-mult active" data-mult="1">x1</button>
+              <button class="btn-mult" data-mult="10">x10</button>
+              <button class="btn-mult" data-mult="max">MAX</button>
+            </div>
+          </div>
+          <div class="manager-card locked" id="f3-manager">
+            <div class="manager-avatar-container">
+              <!-- SVG Avatar Manager 3 (Đeo nơ, đội vương miện hoàng gia) -->
+              <svg class="manager-avatar" viewBox="0 0 100 100">
+                <circle cx="50" cy="50" r="45" fill="#fff3e0"/>
+                <!-- Vương miện -->
+                <path d="M 35 32 L 40 20 L 50 28 L 60 20 L 65 32 Z" fill="#ffeb3b" stroke="#3e2723" stroke-width="2"/>
+                <circle cx="40" cy="18" r="2" fill="#d84315"/>
+                <circle cx="50" cy="26" r="2" fill="#00796b"/>
+                <circle cx="60" cy="18" r="2" fill="#d84315"/>
+                <!-- Tai -->
+                <circle cx="28" cy="45" r="9" fill="#ffb74d"/>
+                <circle cx="72" cy="45" r="9" fill="#ffb74d"/>
+                <!-- Đầu -->
+                <ellipse cx="50" cy="62" r="28" fill="#e0a96d"/>
+                <ellipse cx="50" cy="65" r="22" fill="#fff9c4"/>
+                <!-- Mắt nhắm cười -->
+                <path d="M 38 60 Q 42 56 46 60" stroke="#3e2723" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+                <path d="M 54 60 Q 58 56 62 60" stroke="#3e2723" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+                <!-- Má hồng -->
+                <circle cx="34" cy="67" r="4" fill="#ff8a80" opacity="0.6"/>
+                <circle cx="66" cy="67" r="4" fill="#ff8a80" opacity="0.6"/>
+                <!-- Nơ đỏ dưới cổ -->
+                <path d="M 45 78 L 50 82 L 55 78 Z" fill="#e53935"/>
+                <circle cx="50" cy="79" r="2" fill="#ffffff"/>
+              </svg>
+              <span class="manager-badge locked" id="f3-mgr-badge">Auto</span>
+            </div>
+            <div class="manager-info">
+              <span class="manager-name">LuLu Công Chúa</span>
+              <button class="btn-hire disabled" id="f3-hire" disabled>Thuê: 50 🌻</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Khu vực sản xuất bên phải -->
+        <div class="floor-workspace">
+          <!-- BIỂN HIỆU & CHI TIẾT TRANG TRÍ -->
+          <div class="floor-sign">🎁 ĐÓNG GÓI</div>
+          <div class="deco-prop boxes-prop" title="Giấy gói quà & ruy băng"></div>
+
+          <!-- Bánh răng xoay trang trí -->
+          <div class="deco-gear gear-4">⚙️</div>
+          <div class="deco-gear gear-5">⚙️</div>
+
+          <!-- Băng chuyền Tầng 3 (Có chân đỡ và sọc cảnh báo) -->
+          <div class="conveyor-belt-legs">
+            <div class="leg leg-1"></div>
+            <div class="leg leg-2"></div>
+            <div class="leg leg-3"></div>
+          </div>
+
+          <!-- Băng chuyền Tầng 3 (Chạy cùng hướng Tầng 1) -->
+          <div class="conveyor-belt" id="belt-3">
+            <div class="conveyor-warning warning-left"></div>
+            <div class="conveyor-roller left"></div>
+            <div class="conveyor-surface"></div>
+            <div class="conveyor-roller right"></div>
+            <div class="conveyor-warning warning-right"></div>
+            <!-- Các vật phẩm sẽ di chuyển ở đây -->
+            <div class="items-container" id="items-3"></div>
+          </div>
+
+          <!-- Trạm làm việc của Hamster -->
+          <div class="workstations" id="workstations-3">
+            <!-- Sẽ được thêm Hamster động qua JS -->
+          </div>
+
+          <!-- Xe hàng xuất khẩu nhận đồ ở cuối băng chuyền -->
+          <div class="shipping-dock" id="shipping-dock">
+            <!-- Cổng nhận hàng -->
+            <div class="dock-gate"></div>
+            <!-- Xe đẩy chở hàng -->
+            <div class="shipping-truck">
+              <div class="truck-cabin"></div>
+              <div class="truck-bed">
+                <div class="truck-box-glow"></div>
+              </div>
+              <div class="truck-wheel wheel-1"></div>
+              <div class="truck-wheel wheel-2"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+    
+  </div>
+
+  <!-- Phần tử nhạc/âm thanh ẩn cho Web Audio -->
+  <div id="audio-indicator" class="audio-pulse-indicator">
+    <span>Music On</span>
+  </div>
+
+  <script src="game.js"></script>
+</body>
+</html>
