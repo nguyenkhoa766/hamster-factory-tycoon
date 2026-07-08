@@ -1326,3 +1326,456 @@ body {
   0% { box-shadow: inset 0 0 50px rgba(255, 111, 0, 0.35); border-color: rgba(255, 179, 0, 0.15); }
   100% { box-shadow: inset 0 0 90px rgba(255, 23, 68, 0.55); border-color: rgba(255, 23, 68, 0.35); }
 }
+
+@media (max-width: 768px) {
+  body {
+    padding: 0;
+    margin: 0;
+    height: 100vh;
+    overflow: hidden;
+  }
+
+  .game-container {
+    width: 100vw;
+    height: 100vh;
+    max-width: none;
+    border-radius: 0;
+    border: none;
+    box-shadow: none;
+  }
+
+  .game-logo-banner {
+    padding: 6px;
+    gap: 8px;
+  }
+
+  .logo-text {
+    font-size: 16px;
+    letter-spacing: 0.8px;
+  }
+
+  .logo-emoji {
+    font-size: 18px;
+  }
+
+  .top-bar {
+    display: flex;
+    flex-direction: column;
+    padding: 6px 10px;
+    gap: 6px;
+  }
+
+  .currency-panel {
+    width: 100%;
+    gap: 6px;
+  }
+
+  .currency-item {
+    padding: 4px 8px;
+    border-radius: 12px;
+    border-width: 2px;
+    box-shadow: 2px 2px 0px var(--color-border);
+  }
+
+  .currency-icon {
+    font-size: 18px;
+  }
+
+  .currency-value {
+    font-size: 13px;
+  }
+
+  .currency-label {
+    font-size: 9px;
+  }
+
+  .quest-panel {
+    width: 100%;
+    padding: 4px 8px;
+    border-radius: 12px;
+    border-width: 2px;
+    box-shadow: 2px 2px 0px var(--color-border);
+  }
+
+  .quest-title {
+    font-size: 9px;
+    margin-bottom: 2px;
+  }
+
+  .quests-container {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 4px;
+  }
+
+  .quest-item {
+    padding: 3px 5px;
+    border-radius: 6px;
+    font-size: 8px;
+  }
+
+  .quest-item div {
+    font-size: 8px !important;
+  }
+
+  .quest-progress-bg {
+    height: 4px;
+    margin-top: 1px;
+  }
+
+  .controls-panel {
+    width: 100%;
+    justify-content: space-between;
+    gap: 4px;
+  }
+
+  .btn-control {
+    padding: 4px 8px;
+    font-size: 12px;
+    border-radius: 10px;
+    border-width: 2px;
+    box-shadow: 1.5px 1.5px 0px var(--color-border);
+  }
+
+  .boost-btn {
+    padding: 3px 8px;
+    gap: 4px;
+  }
+
+  .boost-icon {
+    font-size: 13px;
+  }
+
+  .boost-text {
+    font-size: 9px;
+  }
+
+  .boost-timer {
+    font-size: 8px;
+    padding: 1px 4px;
+  }
+
+  /* Bố cục Tầng di động */
+  .factory-screen {
+    flex-grow: 1;
+    height: 0;
+  }
+
+  .factory-floor {
+    grid-template-columns: 1fr;
+    height: 33.33%;
+    min-height: auto;
+    border-bottom: 3px solid var(--color-border);
+  }
+
+  /* Thẻ Nâng cấp dạng Nổi đè lên Tầng */
+  .floor-panel {
+    position: absolute;
+    bottom: 8px;
+    z-index: 10;
+    width: 140px;
+    height: 110px;
+    background: rgba(255, 255, 255, 0.94);
+    border: 3px solid var(--color-border);
+    border-radius: 16px;
+    padding: 6px 8px;
+    box-shadow: 2px 2.5px 0px var(--color-border);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 4px;
+    backdrop-filter: blur(4px);
+    border-right: 3px solid var(--color-border) !important;
+  }
+
+  /* Xếp xen kẽ: Tầng 1 bên trái, Tầng 2 bên phải, Tầng 3 bên trái */
+  .floor-1 .floor-panel { left: 8px; right: auto; }
+  .floor-2 .floor-panel { right: 8px; left: auto; }
+  .floor-3 .floor-panel { left: 8px; right: auto; }
+
+  .floor-header {
+    margin-bottom: 0;
+  }
+
+  .floor-title {
+    font-size: 11px;
+    font-weight: 700;
+  }
+
+  .floor-level {
+    font-size: 8px;
+    padding: 1px 4px;
+    border-radius: 5px;
+  }
+
+  .floor-stats {
+    display: none; /* Ẩn thông tin sản lượng cồng kềnh trên mobile */
+  }
+
+  .upgrade-actions {
+    gap: 3px;
+  }
+
+  .btn-upgrade {
+    padding: 5px;
+    border-radius: 10px;
+    border-width: 2.5px;
+    box-shadow: 0px 2.5px 0px var(--color-border);
+  }
+
+  .upgrade-cost-text {
+    font-size: 9px;
+  }
+
+  .upgrade-cost-val {
+    font-size: 10px;
+  }
+
+  .multiplier-select {
+    padding: 1px;
+    border-radius: 5px;
+  }
+
+  .btn-mult {
+    font-size: 7.5px;
+    padding: 1px 2px;
+  }
+
+  /* Thẻ quản lý gọn gàng */
+  .manager-card {
+    border: none;
+    background: none;
+    box-shadow: none;
+    padding: 0;
+    margin: 0;
+    gap: 0;
+    justify-content: center;
+  }
+
+  .manager-avatar-container {
+    display: none; /* Ẩn avatar trên mobile */
+  }
+
+  .manager-info {
+    width: 100%;
+  }
+
+  .manager-name {
+    display: none; /* Ẩn tên quản lý */
+  }
+
+  .btn-hire {
+    width: 100%;
+    font-size: 9px;
+    padding: 2px 4px;
+    border-radius: 6px;
+    border-width: 1.5px;
+    box-shadow: 0px 1.5px 0px var(--color-border);
+    text-align: center;
+  }
+
+  /* Bố cục Vùng Làm Việc (Workspace) di động */
+  .floor-workspace {
+    width: 100%;
+    height: 100%;
+    padding: 0;
+    position: absolute;
+    top: 0;
+    left: 0;
+  }
+
+  /* Biển hiệu tên tầng xếp xen kẽ đối diện panel nâng cấp */
+  .floor-sign {
+    top: 6px;
+    font-size: 9px;
+    padding: 2px 5px;
+    border-radius: 6px;
+    border-width: 2px;
+    box-shadow: 1px 1px 0px var(--color-border);
+  }
+
+  .floor-1 .floor-sign { right: 8px; left: auto; }
+  .floor-2 .floor-sign { left: 8px; right: auto; }
+  .floor-3 .floor-sign { right: 8px; left: auto; }
+
+  /* Đồ vật trang trí nền */
+  .deco-prop {
+    bottom: 6px;
+    transform: scale(0.8);
+  }
+
+  .floor-1 .deco-prop { right: 12px; left: auto; }
+  .floor-2 .deco-prop { left: 12px; right: auto; }
+  .floor-3 .deco-prop { right: 12px; left: auto; }
+
+  .oven-steam-generator {
+    left: 95px;
+    bottom: 50px;
+    transform: scale(0.8);
+  }
+
+  /* Bánh răng trang trí nhỏ hơn */
+  .deco-gear {
+    font-size: 20px;
+  }
+
+  .gear-1 { left: 5%; top: 30px; }
+  .gear-2 { right: 5%; top: 35px; }
+  .gear-3 { left: 5%; top: 40px; }
+  .gear-4 { left: 5%; top: 30px; }
+  .gear-5 { right: 5%; top: 35px; }
+
+  /* Căn chỉnh lại Băng Chuyền trên mobile */
+  .conveyor-belt-legs {
+    left: 10px;
+    right: 10px;
+    bottom: 6px;
+  }
+  
+  .floor-2 .conveyor-belt-legs {
+    left: 10px;
+    right: 10px;
+  }
+
+  .leg {
+    height: 12px;
+    border-width: 1.5px;
+  }
+
+  .conveyor-belt {
+    left: 10px;
+    right: 10px;
+    bottom: 16px;
+    height: 16px;
+    border-width: 2.5px;
+  }
+
+  .floor-2 .conveyor-belt {
+    left: 10px;
+    right: 10px;
+  }
+
+  .conveyor-surface {
+    left: 10px;
+    right: 10px;
+    background-size: 16px 100%;
+  }
+
+  .conveyor-roller {
+    width: 8px;
+    height: 8px;
+    top: 1px;
+    border-width: 1.5px;
+  }
+
+  .conveyor-roller.left { left: 12px; }
+  .conveyor-roller.right { right: 12px; }
+  .conveyor-warning { width: 10px; border-width: 1px; }
+
+  /* Ống chuyển hàng nhỏ lại */
+  .chute {
+    transform: scale(0.7);
+    bottom: -6px;
+  }
+
+  .chute-down-right { right: 0px; }
+  .chute-down-left { left: 0px; }
+
+  /* Trạm làm việc của Hamster di động */
+  .workstations {
+    bottom: 26px;
+    gap: 8px;
+  }
+
+  .floor-1 .workstations { left: 155px; }
+  .floor-2 .workstations { right: 155px; left: auto; }
+  .floor-3 .workstations { left: 155px; }
+
+  .workstation {
+    width: 50px;
+    height: 60px;
+  }
+
+  .desk {
+    width: 44px;
+    height: 14px;
+    border-width: 2px;
+    border-radius: 4px;
+    box-shadow: 0px 2.5px 0px rgba(0,0,0,0.15);
+  }
+
+  .work-progress-bg {
+    top: -34px;
+    width: 34px;
+    height: 10px;
+    border-width: 1.5px;
+    border-radius: 5px;
+  }
+
+  .work-progress-auto-icon {
+    top: -44px;
+    font-size: 7px;
+    padding: 0px 2px;
+    border-radius: 3px;
+  }
+
+  .hamster-svg {
+    width: 40px;
+    height: 40px;
+    bottom: 7px;
+    filter: drop-shadow(1px 2px 0px rgba(0,0,0,0.08));
+  }
+
+  /* Vật phẩm và Container trượt di động */
+  .items-container {
+    top: -16px;
+    height: 20px;
+  }
+
+  .factory-item {
+    width: 20px;
+    height: 20px;
+  }
+
+  @keyframes slideRight {
+    0% { left: 0%; opacity: 0; transform: scale(0.4) rotate(0deg); }
+    10% { opacity: 1; transform: scale(1) rotate(0deg); }
+    90% { opacity: 1; }
+    100% { left: 93%; opacity: 0; transform: scale(0.6) rotate(360deg); }
+  }
+
+  @keyframes slideLeft {
+    0% { left: 93%; opacity: 0; transform: scale(0.4) rotate(0deg); }
+    10% { opacity: 1; transform: scale(1) rotate(0deg); }
+    90% { opacity: 1; }
+    100% { left: 0%; opacity: 0; transform: scale(0.6) rotate(-360deg); }
+  }
+
+  /* Xe đẩy nhận hàng Tầng 3 di động */
+  .shipping-dock {
+    right: 4px;
+    bottom: 12px;
+    transform: scale(0.7);
+    transform-origin: bottom right;
+  }
+
+  /* Hiệu ứng chạm cảm ứng */
+  .btn-control:hover, .btn-upgrade:hover, .btn-hire:hover {
+    transform: none !important;
+    box-shadow: inherit !important;
+  }
+
+  .btn-control:active {
+    transform: translateY(1.5px) translateX(1.5px) !important;
+    box-shadow: 0px 0px 0px var(--color-border) !important;
+  }
+
+  .btn-upgrade:active:not(.disabled) {
+    transform: translateY(2px) !important;
+    box-shadow: 0px 1px 0px var(--color-border) !important;
+  }
+
+  .btn-hire:active:not(.disabled) {
+    transform: translateY(1px) !important;
+    box-shadow: 0px 0.5px 0px var(--color-border) !important;
+  }
+}
